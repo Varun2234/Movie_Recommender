@@ -315,10 +315,15 @@ class MovieRecommender:
             'release_date': str(row['release_date']) if pd.notna(row['release_date']) else None
         }
 
-
 if __name__ == "__main__":
-    # Example usage
-    from data_loader import DataLoader
+    import sys
+    from pathlib import Path
+    
+    project_root = Path(__file__).parent.parent
+    sys.path.insert(0, str(project_root))
+    
+    from src.data_loader import DataLoader
+    from src.recommender import MovieRecommender
     
     loader = DataLoader("data/tmdb_5000_movies.csv", "data/tmdb_5000_credits.csv")
     loader.load_data()

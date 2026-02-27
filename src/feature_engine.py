@@ -60,7 +60,7 @@ class FeatureEngine:
         # Remove extra whitespace
         text = ' '.join(text.split())
         return text
-    
+        
     def _create_combined_features(self, df: pd.DataFrame) -> pd.Series:
         """
         Combine text features into a single string.
@@ -194,10 +194,15 @@ class FeatureEngine:
             raise ValueError("Vectorizer not fitted yet.")
         return self.vectorizer.get_feature_names_out().tolist()
 
-
 if __name__ == "__main__":
-    # Example usage
-    from data_loader import DataLoader
+    import sys
+    from pathlib import Path
+    
+    project_root = Path(__file__).parent.parent
+    sys.path.insert(0, str(project_root))
+    
+    from src.data_loader import DataLoader
+    from src.feature_engine import FeatureEngine
     
     loader = DataLoader("data/tmdb_5000_movies.csv", "data/tmdb_5000_credits.csv")
     loader.load_data()

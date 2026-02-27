@@ -210,15 +210,21 @@ class DataLoader:
         self.processed_df.to_csv(output_path, index=False)
         logger.info(f"Saved processed data to {output_path}")
 
-
 if __name__ == "__main__":
-    # Example usage
+    import sys
+    from pathlib import Path
+    
+    project_root = Path(__file__).parent.parent
+    sys.path.insert(0, str(project_root))
+    
+    from src.data_loader import DataLoader  # Self-import for consistency
+    
     loader = DataLoader(
         "data/tmdb_5000_movies.csv",
         "data/tmdb_5000_credits.csv"
     )
     loader.load_data()
-    loader.clean_data()
+    df = loader.clean_data()
     stats = loader.get_summary_statistics()
     print("\nSummary Statistics:")
     for key, value in stats.items():

@@ -33,3 +33,15 @@ curl http://localhost:8000/api/health
 curl "http://localhost:8000/api/recommend?movie=Inception&count=3"
 # Docs: http://localhost:8000/docs
 ```
+
+# View as table
+
+python -c "import pandas as pd; print(pd.read_pickle('data/processed/movies_metadata.pkl').head(10))"
+
+# Check matrix shape
+
+python -c "import numpy as np; print('Shape:', np.load('data/processed/cosine_sim.npy').shape)"
+
+# List feature names
+
+python -c "import joblib; v=joblib.load('data/processed/tfidf_vectorizer.joblib'); print(list(v.get_feature_names_out()[:50]))"
